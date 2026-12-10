@@ -102,6 +102,16 @@ svg.heart{display:block}
 .paper li{padding:6px 0}
 .paper li small{display:block;color:#9a5a6c;font-weight:600;font-size:14px}
 .paper li b{color:#7a1636}
+.paper li.full{padding:12px 0 14px;border-bottom:1px dashed #f0c9d3}
+.paper li.full:last-child{border-bottom:0}
+.rq{font-weight:700;color:#4a0f24;margin:0 0 8px}
+.choices{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.choices li{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;color:#a07583;font-weight:600;font-size:15px;background:rgba(255,255,255,.6);border:1px solid #f6dfe4}
+.choices li .h{flex:none;width:16px;height:16px}
+.choices li .h svg{width:100%;height:100%;fill:transparent;stroke:#d9a3b2;stroke-width:2}
+.choices li.pick{color:#7a1636;font-weight:700;background:#ffe6ec;border-color:var(--rose);box-shadow:0 4px 12px rgba(232,71,106,.15)}
+.choices li.pick .h svg{fill:var(--rose);stroke:var(--rose)}
+.choices em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--rose);padding:2px 9px;border-radius:999px;white-space:nowrap}
 .badge{font-weight:700;padding:8px 18px;border-radius:999px;background:light-dark(#e3f6ea,rgba(37,211,102,.15));color:light-dark(#17703f,#7fe3a6)}
 .badge.bad{background:light-dark(#ffe3e3,rgba(255,80,80,.15));color:light-dark(#b3261e,#ff9a9a)}
 textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:14px;border:1.5px solid var(--line);padding:10px;background:var(--opt);color:var(--ink)}
@@ -168,7 +178,7 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
   <div class="bigheart" data-heart></div>
   <h1 class="script" id="rTitle">Reetysha's answers</h1>
   <p class="badge" id="rBadge"></p>
-  <div class="paper" id="rPaper"><h3>What she chose</h3><ol id="rSum"></ol></div>
+  <div class="paper" id="rPaper"><h3>What she chose</h3><p class="rq" style="font-weight:600;color:#9a5a6c;font-size:14px">Her answer is highlighted; the other choices she had are shown under each question.</p><ol id="rSum"></ol></div>
   <a class="link" href="./">Open the quiz</a>
 </section>
 
@@ -320,7 +330,14 @@ function showResult(code){
   $('rBadge').classList.toggle('bad',!a);
   if(!a){$('rBadge').textContent='This link has been changed 👀 so the answers can’t be shown.';$('rPaper').hidden=true}
   else{$('rBadge').textContent='✓ Locked answers: exactly what she picked';$('rPaper').hidden=false;
-    Q.forEach((x,i)=>{const li=document.createElement('li'),sm=document.createElement('small'),b=document.createElement('b');sm.textContent=x.q;b.textContent=x.a[a[i]];li.append(sm,b);sum.append(li)})}
+    Q.forEach((x,i)=>{
+      const li=document.createElement('li'),q=document.createElement('p'),ul=document.createElement('ul');
+      li.className='full';q.className='rq';q.textContent=x.q;ul.className='choices';
+      x.a.forEach((t,j)=>{const c=document.createElement('li'),s=document.createElement('span');
+        c.className=j===a[i]?'pick':'';c.innerHTML='<span class="h">'+HEART+'</span>';s.textContent=t;c.append(s);
+        if(j===a[i]){const tag=document.createElement('em');tag.textContent='her answer';c.append(tag)}
+        ul.append(c)});
+      li.append(q,ul);sum.append(li)})}
   show('result');
   if(a)setTimeout(()=>burst(innerWidth/2,innerHeight*.25,30),300);
 }
