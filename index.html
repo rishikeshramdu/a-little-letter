@@ -37,7 +37,6 @@ svg.heart{display:block}
 .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.wa{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 10px 24px rgba(18,140,74,.3)}
-.btn.ig{background:linear-gradient(135deg,#f9a03f,#e1306c 55%,#833ab4)}
 .link{background:none;border:0;color:var(--soft);font:600 15px Quicksand,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}
 /* envelope */
 .env{width:min(320px,82vw);aspect-ratio:1.45;position:relative;perspective:1000px;cursor:pointer;margin-top:80px;filter:drop-shadow(0 18px 30px rgba(122,22,54,.28));animation:bob 3.2s ease-in-out infinite}
@@ -166,7 +165,6 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
   <p class="lead">Now send it to me… I'm waiting (and probably checking my phone a hundred times). I'll see your answers when I open the link.</p>
   <div class="row">
     <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-    <button class="btn ig" id="share" type="button" hidden>Send on Snap / Insta</button>
     <button class="btn ghost" id="copy" type="button">Copy my answers</button>
   </div>
   <textarea id="raw" rows="8" readonly hidden aria-label="Your answers as text"></textarea>
@@ -188,10 +186,10 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
 {
 const HEART='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 const Q=[
-  {s:'Sweet & blushy',q:"What's the first thing you noticed about me?",a:["My snaps","My smile in my pics","The way I texted you","My vibe, it felt different"]},
+  {s:'Sweet & blushy',q:"What's the first thing you noticed about me?",a:["My WhatsApp DP","My smile in my pics","The way I texted you","My vibe, it felt different"]},
   {s:'Sweet & blushy',q:"What do you think I like most about you?",a:["Your smile","Your voice","The way you talk to me","Everything about you, and you know it"]},
   {s:'Sweet & blushy',q:"What do you like most about me?",a:["How I make you laugh","How I always reply","How I make you feel special","Too many things to choose"]},
-  {s:'Sweet & blushy',q:"When my name pops up on Snap or Insta, you…",a:["Smile before even opening it","Pretend you're not excited","Open it instantly","Wait a bit so you don't look too eager"]},
+  {s:'Sweet & blushy',q:"When my name pops up on WhatsApp, you…",a:["Smile before even opening it","Pretend you're not excited","Open it instantly","Wait a bit so you don't look too eager"]},
   {s:'Sweet & blushy',q:"Which of our chats do you go back and reread?",a:["The late-night ones","The silly ones","The deep ones","I'd never admit it"]},
   {s:'Sweet & blushy',q:"If you had to describe me in one word, it would be…",a:["Sweet","Annoying (but cute)","Special","Mine"]},
   {s:'A little poetic',q:"If I were a time of day, I'd be…",a:["The sunrise that wakes you up","The golden hour that warms you","The midnight you never want to end","The rain that makes everything calm"]},
@@ -200,10 +198,10 @@ const Q=[
   {s:'A little poetic',q:"We're only connected through a screen. What does it feel like?",a:["Like you're right here","Like waiting for something beautiful","Like a story I don't want to end","Like the screen is too small for us"]},
   {s:'When we finally meet',q:"When we finally meet, what will you do first?",a:["Hug me","Get shy and look down","Just smile and say nothing","Say \"finally\""]},
   {s:'When we finally meet',q:"When we meet, who'll be more nervous?",a:["Me","You","Both of us","Nobody, it'll feel like we've always known each other"]},
-  {s:'When we finally meet',q:"Where should our first meeting be?",a:["A quiet café","A walk by the beach","Watching the sunset","Anywhere, as long as it's with you"]},
-  {s:'Tricky: guess my reaction',q:"If you left me on \"seen\" for a whole day, I would…",a:["Act cool but check my phone 100 times","Send a dramatic \"okay.\"","Get worried and keep snapping you","Pretend I didn't notice"]},
-  {s:'Tricky: guess my reaction',q:"If another guy kept replying to your stories, I would…",a:["Laugh it off","Go quiet for a minute","Suddenly become extra charming","Ask \"who's he?\""]},
-  {s:'Tricky: guess my reaction',q:"What would actually make me angry with you?",a:["Ignoring my snaps","Not telling me when you're sad","Saying \"nothing\" when it's clearly something","Nothing, I can never stay angry at you"]},
+  {s:'When we finally meet',q:"Where should our first meeting be?",a:["A quiet café","Bagatelle Mall","Tribeca Mall","Anywhere, as long as it's with you"]},
+  {s:'Tricky: guess my reaction',q:"If you left me on blue ticks for a whole day, I would…",a:["Act cool but check my phone 100 times","Send a dramatic \"okay.\"","Get worried and keep texting you","Pretend I didn't notice"]},
+  {s:'Tricky: guess my reaction',q:"If another guy kept replying to your WhatsApp status, I would…",a:["Laugh it off","Go quiet for a minute","Suddenly become extra charming","Ask \"who's he?\""]},
+  {s:'Tricky: guess my reaction',q:"What would actually make me angry with you?",a:["Ignoring my messages","Not telling me when you're sad","Saying \"nothing\" when it's clearly something","Nothing, I can never stay angry at you"]},
   {s:'Tricky: guess my reaction',q:"If I texted \"we need to talk\", what would you think?",a:["You're in trouble","I'm about to say something sweet","I'm just teasing you","You'd panic first, think later"]},
   {s:'From the heart',q:"Who thinks about the other more?",a:["Me, obviously","You, obviously","We're tied","Not telling"]},
   {s:'From the heart',q:"Finish the sentence: \"With you, I feel…\"",a:["Safe","Happy","Butterflies","Like myself"]},
@@ -351,11 +349,9 @@ function finish(){
   const msg=message();
   $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
   $('raw').value=msg;
-  $('share').hidden=!navigator.share;
   show('end');
   setTimeout(()=>{burst(innerWidth/2,innerHeight*.3,46)},250);
 }
-$('share').addEventListener('click',()=>{navigator.share({text:message()}).catch(()=>{})});
 $('copy').addEventListener('click',()=>{
   const msg=message(),fallback=()=>{$('raw').hidden=false;$('raw').select();toast('Select the text and copy it 💌')};
   try{navigator.clipboard.writeText(msg).then(()=>toast('Copied! Paste it in my chat 💌'),fallback)}catch(err){fallback()}
