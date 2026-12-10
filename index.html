@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Reetysha</title>
+<meta name="description" content="A little letter with 20 questions, just for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a little shy
+   IDEA: a sealed love letter that opens into a deck of question cards
+   PICTURE: envelope with wax-seal heart, letter sliding out; floating hearts behind
+   COLOUR and TYPE: blush pink, rose, deep wine, a touch of gold; Great Vibes + Quicksand
+   LAYOUT: one centred column, one question card at a time, heart progress ribbon */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff0f3,#1d0a13);--ink:light-dark(#4a0f24,#ffe4ea);--soft:light-dark(#9a5a6c,#d9a3b2);
+  --card:light-dark(rgba(255,255,255,.78),rgba(58,18,35,.72));--opt:light-dark(#fff,rgba(255,255,255,.04));
+  --line:light-dark(#f6c9d4,#5a2a3c);--rose:#e8476a;--rose2:#c52d52;--wine:#7a1636;--gold:#e0ad4f;--paper:#fffaf8}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;color:var(--ink);font:17px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;background:var(--bg);
+  background-image:radial-gradient(60% 45% at 10% 0%,light-dark(#ffd3de,#3d1022) 0,transparent 70%),radial-gradient(50% 40% at 100% 100%,light-dark(#ffe1c9,#2e0f1f) 0,transparent 70%);background-attachment:fixed}
+[hidden]{display:none!important}
+.screen{min-height:100svh;max-width:660px;margin:0 auto;padding:32px 16px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;position:relative;z-index:1}
+.script{font:400 clamp(46px,12vw,68px)/1 "Great Vibes",cursive;color:var(--rose);margin:0;text-wrap:balance}
+p{margin:0}
+.lead{max-width:440px;color:var(--soft);font-weight:600}
+svg.heart{display:block}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 30px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+  font:700 17px Quicksand,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose2));box-shadow:0 10px 24px rgba(197,45,82,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(197,45,82,.42)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn:focus-visible,.opt:focus-visible,.env:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 10px 24px rgba(18,140,74,.3)}
+.btn.ig{background:linear-gradient(135deg,#f9a03f,#e1306c 55%,#833ab4)}
+.link{background:none;border:0;color:var(--soft);font:600 15px Quicksand,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}
+/* envelope */
+.env{width:min(320px,82vw);aspect-ratio:1.45;position:relative;perspective:1000px;cursor:pointer;margin-top:80px;filter:drop-shadow(0 18px 30px rgba(122,22,54,.28));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.env.open{animation:none;cursor:default}
+.env>div{position:absolute;border-radius:12px}
+.back{inset:0;background:#b8304f}
+.letter{left:7%;right:7%;top:6%;bottom:6%;background:var(--paper);color:var(--wine);border-radius:10px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform 1s cubic-bezier(.2,.9,.3,1.15) .45s;box-shadow:0 4px 14px rgba(0,0,0,.08);
+  background-image:repeating-linear-gradient(transparent 0 23px,#f6dfe4 23px 24px)}
+.letter .to{font:600 14px Quicksand,system-ui,sans-serif;color:#b0607a}
+.letter .name{font:400 clamp(38px,11vw,50px)/1 "Great Vibes",cursive;color:var(--rose2)}
+.letter .small{font:600 13px Quicksand,system-ui,sans-serif;color:#b0607a}
+.env.open .letter{transform:translateY(-58%)}
+.front{inset:0;z-index:2;background:linear-gradient(160deg,#f2788f,#e8476a);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(0,0,0,.08),transparent 45%),linear-gradient(-20deg,rgba(0,0,0,.08),transparent 45%);clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.flap{left:0;right:0;top:0;height:58%;z-index:3;background:linear-gradient(180deg,#d9536f,#c93d5f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s;border-radius:12px 12px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{left:50%;top:58%;width:54px;height:54px;margin:-30px 0 0 -27px;z-index:4;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#a3204a,#6e0f2e);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.08);transition:opacity .3s,transform .3s}
+.seal svg{width:26px;height:26px;fill:#ffd6df}
+.env.open .seal{opacity:0;transform:scale(.4)}
+/* quiz */
+.top{width:100%;position:sticky;top:0;padding:14px 0 6px;z-index:3}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--rose2);padding:5px 14px;border-radius:999px;font-size:14px;backdrop-filter:blur(8px)}
+:root .chip{color:light-dark(var(--rose2),#ff8fa6)}
+.num{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:99px;background:var(--line);position:relative}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f2788f,var(--rose),var(--gold));position:relative;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.fill i{position:absolute;right:-12px;top:50%;width:24px;height:24px;margin-top:-12px;animation:beat 1.2s ease-in-out infinite}
+.fill i svg{width:100%;height:100%;fill:var(--rose);filter:drop-shadow(0 2px 3px rgba(197,45,82,.4))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(.95)}45%{transform:scale(1.15)}}
+.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,5vw,38px) clamp(18px,5vw,34px);box-shadow:0 20px 50px light-dark(rgba(197,45,82,.14),rgba(0,0,0,.35));backdrop-filter:blur(14px);text-align:left}
+.card.in-next{animation:inNext .5s cubic-bezier(.2,.9,.3,1.1)}
+.card.in-prev{animation:inPrev .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes inNext{from{opacity:0;transform:translateX(50px) rotate(3deg)}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-50px) rotate(-3deg)}}
+.card h2{font:700 clamp(22px,5.4vw,28px)/1.25 Quicksand,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+.hint{min-height:1.4em;font-size:15px;color:var(--rose);font-weight:700;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}
+@media(min-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--opt);color:var(--ink);
+  font:600 16px/1.3 Quicksand,system-ui,sans-serif;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-color .2s,background .2s,opacity .4s,box-shadow .2s;position:relative;z-index:1}
+.opt:hover{border-color:#f2788f;box-shadow:0 6px 16px rgba(232,71,106,.15)}
+.opt .h{flex:none;width:22px;height:22px}
+.opt .h svg{width:100%;height:100%;fill:transparent;stroke:var(--rose);stroke-width:2;transition:fill .2s}
+.opt[aria-pressed=true]{border-color:var(--rose);background:light-dark(#ffe6ec,rgba(232,71,106,.18));box-shadow:0 8px 20px rgba(232,71,106,.22)}
+.opt[aria-pressed=true] .h svg{fill:var(--rose);animation:beat .6s}
+.opt.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-9px) rotate(-2deg)}40%,80%{transform:translateX(9px) rotate(2deg)}}
+.opt.gone,.opt.shrink{opacity:0;transform:scale(.3) rotate(-10deg)!important;pointer-events:none}
+.opt.love{border-color:var(--rose)}
+.nav{display:flex;justify-content:space-between;gap:12px;width:100%}
+/* end */
+.bigheart{width:96px;height:96px;animation:beat 1.4s ease-in-out infinite}
+.bigheart svg{width:100%;height:100%;fill:var(--rose);filter:drop-shadow(0 10px 18px rgba(197,45,82,.4))}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.paper{width:100%;background:var(--paper);color:#4a0f24;border-radius:22px;padding:22px 20px;text-align:left;box-shadow:0 16px 40px rgba(122,22,54,.15);
+  background-image:repeating-linear-gradient(transparent 0 31px,#f6dfe4 31px 32px)}
+.paper h3{font:400 34px/1 "Great Vibes",cursive;color:var(--rose2);margin:0 0 10px}
+.paper ol{margin:0;padding-left:22px}
+.paper li{padding:6px 0}
+.paper li small{display:block;color:#9a5a6c;font-weight:600;font-size:14px}
+.paper li b{color:#7a1636}
+textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:14px;border:1.5px solid var(--line);padding:10px;background:var(--opt);color:var(--ink)}
+/* floating + burst hearts, toast */
+.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-50px;left:var(--x);width:var(--s);height:var(--s);opacity:0;animation:rise var(--d) linear var(--dl) infinite}
+.float svg{width:100%;height:100%;fill:var(--rose)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.35}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.burst{position:fixed;left:0;top:0;width:var(--s);height:var(--s);pointer-events:none;z-index:40;animation:pop .95s cubic-bezier(.2,.8,.3,1) forwards}
+.burst svg{width:100%;height:100%;fill:var(--c)}
+@keyframes pop{from{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:1}to{transform:translate(calc(var(--x0) + var(--dx)),calc(var(--y0) + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+.toast{position:fixed;left:50%;bottom:22px;z-index:50;max-width:calc(100vw - 32px);transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--wine);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s;text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.float{display:none}}
+</style>
+</head>
+<body>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<section class="screen" id="intro">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="back"></div>
+    <div class="letter"><span class="to">a little letter for</span><span class="name">Reetysha</span><span class="small">20 questions, just for you</span></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal" data-heart></div>
+  </div>
+  <h1 class="script" id="hello">Hey Reetysha…</h1>
+  <p class="lead" id="introText">Someone who can't stop thinking about you made you something. Twenty little questions: some sweet, some poetic, some a bit tricky. Answer honestly… mostly 😉</p>
+  <button class="btn" id="openBtn" type="button">Open the letter</button>
+</section>
+
+<section class="screen" id="quiz" hidden>
+  <div class="top">
+    <div class="meta"><span class="chip" id="chip"></span><span class="num" id="num"></span></div>
+    <div class="track"><div class="fill" id="fill"><i data-heart></i></div></div>
+  </div>
+  <article class="card" id="card" aria-live="polite">
+    <h2 id="qtext"></h2>
+    <p class="hint" id="hint"></p>
+    <div class="opts" id="opts"></div>
+  </article>
+  <div class="nav">
+    <button class="btn ghost" id="back" type="button">Back</button>
+    <button class="btn" id="next" type="button">Next</button>
+  </div>
+</section>
+
+<section class="screen" id="end" hidden>
+  <div class="bigheart" data-heart></div>
+  <h1 class="script">Thank you, Reetysha</h1>
+  <p class="lead">Now send your answers to him… he's waiting (and probably checking his phone a hundred times).</p>
+  <div class="row">
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button class="btn ig" id="share" type="button" hidden>Send on Snap / Insta</button>
+    <button class="btn ghost" id="copy" type="button">Copy my answers</button>
+  </div>
+  <textarea id="raw" rows="8" readonly hidden aria-label="Your answers as text"></textarea>
+  <div class="paper"><h3>Your answers</h3><ol id="sum"></ol></div>
+  <button class="link" id="review" type="button">Change an answer</button>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const HEART='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const Q=[
+  {s:'Sweet & blushy',q:"What's the first thing you noticed about me?",a:["My snaps","My smile in my pics","The way I texted you","My vibe, it felt different"]},
+  {s:'Sweet & blushy',q:"What do you think I like most about you?",a:["Your smile","Your voice","The way you talk to me","Everything about you, and you know it"]},
+  {s:'Sweet & blushy',q:"What do you like most about me?",a:["How I make you laugh","How I always reply","How I make you feel special","Too many things to choose"]},
+  {s:'Sweet & blushy',q:"When my name pops up on Snap or Insta, you…",a:["Smile before even opening it","Pretend you're not excited","Open it instantly","Wait a bit so you don't look too eager"]},
+  {s:'Sweet & blushy',q:"Which of our chats do you go back and reread?",a:["The late-night ones","The silly ones","The deep ones","I'd never admit it"]},
+  {s:'Sweet & blushy',q:"If you had to describe me in one word, it would be…",a:["Sweet","Annoying (but cute)","Special","Mine"]},
+  {s:'A little poetic',q:"If I were a time of day, I'd be…",a:["The sunrise that wakes you up","The golden hour that warms you","The midnight you never want to end","The rain that makes everything calm"]},
+  {s:'A little poetic',q:"If our story were a song, it would be…",a:["A slow love song","A happy song you can't stop humming","A song with a lot left unsaid","A song still being written"]},
+  {s:'A little poetic',q:"What do you call the feeling when we chat for hours?",a:["Home","Magic","Peace","Trouble (the good kind)"]},
+  {s:'A little poetic',q:"We're only connected through a screen. What does it feel like?",a:["Like you're right here","Like waiting for something beautiful","Like a story I don't want to end","Like the screen is too small for us"]},
+  {s:'When we finally meet',q:"When we finally meet, what will you do first?",a:["Hug me","Get shy and look down","Just smile and say nothing","Say \"finally\""]},
+  {s:'When we finally meet',q:"When we meet, who'll be more nervous?",a:["Me","You","Both of us","Nobody, it'll feel like we've always known each other"]},
+  {s:'When we finally meet',q:"Where should our first meeting be?",a:["A quiet café","A walk by the beach","Watching the sunset","Anywhere, as long as it's with you"]},
+  {s:'Tricky: guess my reaction',q:"If you left me on \"seen\" for a whole day, I would…",a:["Act cool but check my phone 100 times","Send a dramatic \"okay.\"","Get worried and keep snapping you","Pretend I didn't notice"]},
+  {s:'Tricky: guess my reaction',q:"If another guy kept replying to your stories, I would…",a:["Laugh it off","Go quiet for a minute","Suddenly become extra charming","Ask \"who's he?\""]},
+  {s:'Tricky: guess my reaction',q:"What would actually make me angry with you?",a:["Ignoring my snaps","Not telling me when you're sad","Saying \"nothing\" when it's clearly something","Nothing, I can never stay angry at you"]},
+  {s:'Tricky: guess my reaction',q:"If I texted \"we need to talk\", what would you think?",a:["You're in trouble","I'm about to say something sweet","I'm just teasing you","You'd panic first, think later"]},
+  {s:'From the heart',q:"Who thinks about the other more?",a:["Me, obviously","You, obviously","We're tied","Not telling"]},
+  {s:'From the heart',q:"Finish the sentence: \"With you, I feel…\"",a:["Safe","Happy","Butterflies","Like myself"]},
+  {s:'The special one',q:"How do you feel about me?",a:["I love you ❤️","I hate you 😤","I don't care about you","Who are you again? 🙄"],trick:true}
+];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const el of document.querySelectorAll('[data-heart]'))el.innerHTML=HEART;
+
+// floating hearts in the background
+if(!reduce){const f=$('floaters');let h='';for(let i=0;i<16;i++){const s=10+Math.random()*22;
+  h+=`<span class="float" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--d:${(9+Math.random()*10).toFixed(1)}s;--dl:${(-Math.random()*18).toFixed(1)}s">${HEART}</span>`}f.innerHTML=h}
+
+// saved progress (this browser only)
+const KEY='for-reetysha-v1';
+let ans=Array(Q.length).fill(null),cur=0,flees=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.a)&&s.a.length===Q.length)ans=s.a.map((v,i)=>Number.isInteger(v)&&v>=0&&v<Q[i].a.length?v:null)}catch(e){}
+if(ans[Q.length-1]!==null&&ans[Q.length-1]!==0)ans[Q.length-1]=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:ans}))}catch(e){}};
+
+let tt=0;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function burst(x,y,n){
+  if(reduce)return;
+  const cols=['#e8476a','#f2788f','#e0ad4f','#ff9ab0','#c52d52'];
+  for(let i=0;i<n;i++){const b=document.createElement('span');b.className='burst';b.innerHTML=HEART;const a=Math.random()*Math.PI*2,d=60+Math.random()*(n>15?190:110),s=10+Math.random()*16;
+    b.style.cssText=`--x0:${x-s/2}px;--y0:${y-s/2}px;--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-40).toFixed(0)}px;--r:${((Math.random()-.5)*90).toFixed(0)}deg;--s:${s.toFixed(0)}px;--c:${cols[i%cols.length]}`;
+    b.addEventListener('animationend',()=>b.remove());document.body.append(b)}
+}
+function center(el){const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+
+// intro
+let opened=false;
+function openLetter(){
+  if(!opened){opened=true;$('env').classList.add('open');$('openBtn').textContent="Let's begin";$('hello').textContent='For you, Reetysha';
+    const [x,y]=center($('env'));setTimeout(()=>burst(x,y-40,18),500);return}
+  show('quiz');cur=Math.max(0,ans.findIndex(v=>v===null));if(cur<0)cur=0;render(1);
+}
+$('openBtn').addEventListener('click',openLetter);
+$('env').addEventListener('click',()=>{if(!opened)openLetter()});
+$('env').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!opened){e.preventDefault();openLetter()}});
+
+function show(id){for(const s of ['intro','quiz','end'])$(s).hidden=s!==id;scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
+function updateBar(){const n=ans.filter(v=>v!==null).length;$('fill').style.width=(n/Q.length*100)+'%'}
+
+function render(dir){
+  const x=Q[cur],card=$('card');
+  $('chip').textContent=x.s;$('num').textContent=(cur+1)+' of '+Q.length;
+  card.classList.remove('in-next','in-prev');void card.offsetWidth;card.classList.add(dir<0?'in-prev':'in-next');
+  $('qtext').textContent=x.q;
+  $('hint').textContent=x.trick?'Choose carefully… there is only one right answer.':'';
+  const box=$('opts');box.textContent='';flees=0;
+  x.a.forEach((t,j)=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',ans[cur]===j?'true':'false');
+    b.innerHTML='<span class="h">'+HEART+'</span>';const sp=document.createElement('span');sp.textContent=t;b.append(sp);
+    if(x.trick&&j===0)b.classList.add('love');
+    if(x.trick&&j===2){
+      b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(b)});
+      b.addEventListener('pointerdown',e=>{e.preventDefault();flee(b)});
+    }
+    b.addEventListener('click',e=>pick(j,b,e));
+    box.append(b);
+  });
+  $('back').disabled=cur===0;
+  $('next').disabled=ans[cur]===null;
+  $('next').textContent=cur===Q.length-1?'See my answers':'Next';
+  updateBar();
+}
+function flee(b){
+  if(b.classList.contains('gone'))return;
+  flees++;
+  if(flees>4){b.classList.add('gone');toast("Okay okay… that answer doesn't exist 😌");return}
+  if(flees===1)toast("Hehe, you can't catch this one 😏");
+  const box=$('opts').getBoundingClientRect(),r=b.getBoundingClientRect(),base=b.style.transform.match(/-?[\d.]+/g)||[0,0];
+  const ox=r.left-box.left-(+base[0]||0),oy=r.top-box.top-(+base[1]||0);
+  const tx=Math.random()*Math.max(0,box.width-r.width),ty=(Math.random()*Math.max(60,box.height-r.height));
+  b.style.transform=`translate(${(tx-ox).toFixed(0)}px,${(ty-oy).toFixed(0)}px) rotate(${((Math.random()-.5)*14).toFixed(0)}deg)`;
+}
+let advT=0;
+function pick(j,b,e){
+  const x=Q[cur];
+  if(x.trick&&j!==0){
+    if(j===1){toast("WRONG! 😡 He's angry now… try again.");b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),650)}
+    else if(j===2)flee(b);
+    else{toast('Excuse me?? 😤 After all those chats? Pick again!');b.classList.add('shrink')}
+    return;
+  }
+  ans[cur]=j;save();
+  for(const o of $('opts').children)o.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-pressed','true');
+  const [cx,cy]=e&&e.clientX?[e.clientX,e.clientY]:center(b);
+  burst(cx,cy,x.trick?40:10);
+  $('next').disabled=false;updateBar();
+  clearTimeout(advT);
+  if(x.trick){toast('Correct answer 💖 He knew it.');advT=setTimeout(finish,1700)}
+  else{const at=cur;advT=setTimeout(()=>{if(cur===at&&at<Q.length-1){cur++;render(1)}},600)}
+}
+$('back').addEventListener('click',()=>{clearTimeout(advT);if(cur>0){cur--;render(-1)}});
+$('next').addEventListener('click',()=>{clearTimeout(advT);if(ans[cur]===null)return;if(cur<Q.length-1){cur++;render(1)}else finish()});
+
+function message(){return "💌 Reetysha's answers\n\n"+Q.map((x,i)=>(i+1)+'. '+x.q+'\n→ '+x.a[ans[i]]).join('\n\n')}
+function finish(){
+  const miss=ans.findIndex(v=>v===null);
+  if(miss>=0){cur=miss;render(1);toast('You skipped one 🙈');return}
+  const sum=$('sum');sum.textContent='';
+  Q.forEach((x,i)=>{const li=document.createElement('li'),sm=document.createElement('small'),b=document.createElement('b');sm.textContent=x.q;b.textContent=x.a[ans[i]];li.append(sm,b);sum.append(li)});
+  const msg=message();
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('raw').value=msg;
+  $('share').hidden=!navigator.share;
+  show('end');
+  setTimeout(()=>{burst(innerWidth/2,innerHeight*.3,46)},250);
+}
+$('share').addEventListener('click',()=>{navigator.share({text:message()}).catch(()=>{})});
+$('copy').addEventListener('click',()=>{
+  const msg=message(),fallback=()=>{$('raw').hidden=false;$('raw').select();toast('Select the text and copy it 💌')};
+  try{navigator.clipboard.writeText(msg).then(()=>toast('Copied! Paste it in his chat 💌'),fallback)}catch(err){fallback()}
+});
+$('review').addEventListener('click',()=>{cur=0;show('quiz');render(-1)});
+}
+</script>
+</body>
+</html>
