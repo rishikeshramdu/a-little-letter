@@ -130,7 +130,7 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
     <div class="seal" data-heart></div>
   </div>
   <h1 class="script" id="hello">Hey Reetysha…</h1>
-  <p class="lead" id="introText">Someone who can't stop thinking about you made you something. Twenty little questions: some sweet, some poetic, some a bit tricky. Answer honestly… mostly 😉</p>
+  <p class="lead" id="introText">I can't stop thinking about you, so I made you something. Twenty little questions: some sweet, some poetic, some a bit tricky. Answer honestly… mostly 😉</p>
   <button class="btn" id="openBtn" type="button">Open the letter</button>
 </section>
 
@@ -153,7 +153,7 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
 <section class="screen" id="end" hidden>
   <div class="bigheart" data-heart></div>
   <h1 class="script">Thank you, Reetysha</h1>
-  <p class="lead">Now send it to him… he's waiting (and probably checking his phone a hundred times). He'll see your answers when he opens the link.</p>
+  <p class="lead">Now send it to me… I'm waiting (and probably checking my phone a hundred times). I'll see your answers when I open the link.</p>
   <div class="row">
     <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
     <button class="btn ig" id="share" type="button" hidden>Send on Snap / Insta</button>
@@ -276,7 +276,7 @@ let advT=0;
 function pick(j,b,e){
   const x=Q[cur];
   if(x.trick&&j!==0){
-    if(j===1){toast("WRONG! 😡 He's angry now… try again.");b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),650)}
+    if(j===1){toast("WRONG! 😡 I'm angry now… try again.");b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),650)}
     else if(j===2)flee(b);
     else{toast('Just a LITTLE?? 🙄 Your heart says otherwise. Pick again!');b.classList.add('shrink')}
     return;
@@ -288,7 +288,7 @@ function pick(j,b,e){
   burst(cx,cy,x.trick?40:10);
   $('next').disabled=false;updateBar();
   clearTimeout(advT);
-  if(x.trick){toast('Correct answer 💖 He knew it.');advT=setTimeout(finish,1700)}
+  if(x.trick){toast('Correct answer 💖 I knew it.');advT=setTimeout(finish,1700)}
   else{const at=cur;advT=setTimeout(()=>{if(cur===at&&at<Q.length-1){cur++;render(1)}},600)}
 }
 $('back').addEventListener('click',()=>{clearTimeout(advT);if(cur>0){cur--;render(-1)}});
@@ -343,7 +343,7 @@ function finish(){
 $('share').addEventListener('click',()=>{navigator.share({text:message()}).catch(()=>{})});
 $('copy').addEventListener('click',()=>{
   const msg=message(),fallback=()=>{$('raw').hidden=false;$('raw').select();toast('Select the text and copy it 💌')};
-  try{navigator.clipboard.writeText(msg).then(()=>toast('Copied! Paste it in his chat 💌'),fallback)}catch(err){fallback()}
+  try{navigator.clipboard.writeText(msg).then(()=>toast('Copied! Paste it in my chat 💌'),fallback)}catch(err){fallback()}
 });
 $('review').addEventListener('click',()=>{cur=0;show('quiz');render(-1)});
 route();
