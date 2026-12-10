@@ -102,6 +102,8 @@ svg.heart{display:block}
 .paper li{padding:6px 0}
 .paper li small{display:block;color:#9a5a6c;font-weight:600;font-size:14px}
 .paper li b{color:#7a1636}
+.badge{font-weight:700;padding:8px 18px;border-radius:999px;background:light-dark(#e3f6ea,rgba(37,211,102,.15));color:light-dark(#17703f,#7fe3a6)}
+.badge.bad{background:light-dark(#ffe3e3,rgba(255,80,80,.15));color:light-dark(#b3261e,#ff9a9a)}
 textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:14px;border:1.5px solid var(--line);padding:10px;background:var(--opt);color:var(--ink)}
 /* floating + burst hearts, toast */
 .floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -151,7 +153,7 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
 <section class="screen" id="end" hidden>
   <div class="bigheart" data-heart></div>
   <h1 class="script">Thank you, Reetysha</h1>
-  <p class="lead">Now send your answers to him… he's waiting (and probably checking his phone a hundred times).</p>
+  <p class="lead">Now send it to him… he's waiting (and probably checking his phone a hundred times). He'll see your answers when he opens the link.</p>
   <div class="row">
     <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
     <button class="btn ig" id="share" type="button" hidden>Send on Snap / Insta</button>
@@ -160,6 +162,14 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
   <textarea id="raw" rows="8" readonly hidden aria-label="Your answers as text"></textarea>
   <div class="paper"><h3>Your answers</h3><ol id="sum"></ol></div>
   <button class="link" id="review" type="button">Change an answer</button>
+</section>
+
+<section class="screen" id="result" hidden>
+  <div class="bigheart" data-heart></div>
+  <h1 class="script" id="rTitle">Reetysha's answers</h1>
+  <p class="badge" id="rBadge"></p>
+  <div class="paper" id="rPaper"><h3>What she chose</h3><ol id="rSum"></ol></div>
+  <a class="link" href="./">Open the quiz</a>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -226,7 +236,7 @@ $('openBtn').addEventListener('click',openLetter);
 $('env').addEventListener('click',()=>{if(!opened)openLetter()});
 $('env').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!opened){e.preventDefault();openLetter()}});
 
-function show(id){for(const s of ['intro','quiz','end'])$(s).hidden=s!==id;scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
+function show(id){for(const s of ['intro','quiz','end','result'])$(s).hidden=s!==id;scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
 function updateBar(){const n=ans.filter(v=>v!==null).length;$('fill').style.width=(n/Q.length*100)+'%'}
 
 function render(dir){
@@ -284,7 +294,40 @@ function pick(j,b,e){
 $('back').addEventListener('click',()=>{clearTimeout(advT);if(cur>0){cur--;render(-1)}});
 $('next').addEventListener('click',()=>{clearTimeout(advT);if(ans[cur]===null)return;if(cur<Q.length-1){cur++;render(1)}else finish()});
 
-function message(){return "💌 Reetysha's answers\n\n"+Q.map((x,i)=>(i+1)+'. '+x.q+'\n→ '+x.a[ans[i]]).join('\n\n')}
+// Answers travel as a locked code in the link: changing any character breaks the check.
+const SALT='r33tysha-l0ve-letter-v1';
+function fnv(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h}
+const chk=(nonce,data)=>(fnv(SALT+nonce+data)%1679616).toString(36).padStart(4,'0');
+const keyAt=(ks,i)=>(ks>>>((i%16)*2))&3;
+function encode(a){
+  const nonce=Math.floor(Math.random()*1296).toString(36).padStart(2,'0'),ks=fnv(SALT+nonce);
+  let big=1n;a.forEach((d,i)=>{big=big*4n+BigInt((d+keyAt(ks,i))%4)});
+  const data=big.toString(36);
+  return nonce+'-'+data+'-'+chk(nonce,data);
+}
+function decode(c){
+  const m=/^([0-9a-z]{2})-([0-9a-z]{1,20})-([0-9a-z]{4})$/.exec(c||'');
+  if(!m||chk(m[1],m[2])!==m[3])return null;
+  const ks=fnv(SALT+m[1]);let big=0n;
+  for(const ch of m[2])big=big*36n+BigInt(parseInt(ch,36));
+  const a=[];
+  for(let i=Q.length-1;i>=0;i--){a[i]=(Number(big%4n)-keyAt(ks,i)+4)%4;big/=4n}
+  if(big!==1n||a.some((v,i)=>v>=Q[i].a.length))return null;
+  return a;
+}
+function link(){return location.origin+location.pathname+'#r='+encode(ans)}
+function message(){return "💌 I finished your little quiz! Open this to see my answers:\n"+link()}
+function showResult(code){
+  const a=decode(code),sum=$('rSum');sum.textContent='';
+  $('rBadge').classList.toggle('bad',!a);
+  if(!a){$('rBadge').textContent='This link has been changed 👀 so the answers can’t be shown.';$('rPaper').hidden=true}
+  else{$('rBadge').textContent='✓ Locked answers: exactly what she picked';$('rPaper').hidden=false;
+    Q.forEach((x,i)=>{const li=document.createElement('li'),sm=document.createElement('small'),b=document.createElement('b');sm.textContent=x.q;b.textContent=x.a[a[i]];li.append(sm,b);sum.append(li)})}
+  show('result');
+  if(a)setTimeout(()=>burst(innerWidth/2,innerHeight*.25,30),300);
+}
+function route(){const m=/^#r=(.+)$/.exec(location.hash);if(m)showResult(decodeURIComponent(m[1]).trim().toLowerCase())}
+addEventListener('hashchange',route);
 function finish(){
   const miss=ans.findIndex(v=>v===null);
   if(miss>=0){cur=miss;render(1);toast('You skipped one 🙈');return}
@@ -303,6 +346,7 @@ $('copy').addEventListener('click',()=>{
   try{navigator.clipboard.writeText(msg).then(()=>toast('Copied! Paste it in his chat 💌'),fallback)}catch(err){fallback()}
 });
 $('review').addEventListener('click',()=>{cur=0;show('quiz');render(-1)});
+route();
 }
 </script>
 </body>
