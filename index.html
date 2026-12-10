@@ -207,12 +207,10 @@ for(const el of document.querySelectorAll('[data-heart]'))el.innerHTML=HEART;
 if(!reduce){const f=$('floaters');let h='';for(let i=0;i<16;i++){const s=10+Math.random()*22;
   h+=`<span class="float" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--d:${(9+Math.random()*10).toFixed(1)}s;--dl:${(-Math.random()*18).toFixed(1)}s">${HEART}</span>`}f.innerHTML=h}
 
-// saved progress (this browser only)
-const KEY='for-reetysha-v1';
+// Every visit starts fresh: nothing is pre-selected. Old saved answers from earlier versions are cleared.
 let ans=Array(Q.length).fill(null),cur=0,flees=0;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.a)&&s.a.length===Q.length)ans=s.a.map((v,i)=>Number.isInteger(v)&&v>=0&&v<Q[i].a.length?v:null)}catch(e){}
-if(ans[Q.length-1]!==null&&ans[Q.length-1]!==0)ans[Q.length-1]=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:ans}))}catch(e){}};
+try{localStorage.removeItem('for-reetysha-v1')}catch(e){}
+const save=()=>{};
 
 let tt=0;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
