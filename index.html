@@ -139,7 +139,7 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
     <div class="seal" data-heart></div>
   </div>
   <h1 class="script" id="hello">Hey Reetysha…</h1>
-  <p class="lead" id="introText">I can't stop thinking about you, so I made you something. Twenty-five little questions: some sweet, some poetic, some romantic, some a bit tricky. Answer honestly… mostly 😉</p>
+  <p class="lead" id="introText">I can't stop thinking about you, so I made you something. Twenty-five little questions: some sweet, some blushy, some about us, some a bit tricky. Answer honestly… mostly 😉</p>
   <button class="btn" id="openBtn" type="button">Open the letter</button>
 </section>
 
@@ -186,31 +186,39 @@ textarea{width:100%;font:14px/1.4 Quicksand,system-ui,sans-serif;border-radius:1
 {
 const HEART='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 const Q=[
-  {s:'Sweet & blushy',q:"Back when we first started chatting on Snap, what's the first thing you noticed about me?",a:["My snaps","My smile in my pics","The way I texted you","My vibe, it felt different"]},
-  {s:'Sweet & blushy',q:"What do you think I like most about you?",a:["Your smile","Your voice","The way you talk to me","Everything about you, and you know it"]},
-  {s:'Sweet & blushy',q:"What do you like most about me?",a:["How I make you laugh","How I always reply","How I make you feel special","Too many things to choose"]},
-  {s:'Sweet & blushy',q:"When my name pops up on WhatsApp, you…",a:["Smile before even opening it","Pretend you're not excited","Open it instantly","Wait a bit so you don't look too eager"]},
-  {s:'Sweet & blushy',q:"Which of our chats do you go back and reread?",a:["The late-night WhatsApp ones","Our very first chats on Snap","The deep ones","I'd never admit it"]},
-  {s:'Sweet & blushy',q:"If you had to describe me in one word, it would be…",a:["Sweet","Annoying (but cute)","Special","Mine"]},
-  {s:'A little poetic',q:"If I were a time of day, I'd be…",a:["The sunrise that wakes you up","The golden hour that warms you","The midnight you never want to end","The rain that makes everything calm"]},
-  {s:'A little poetic',q:"If our story were a song, it would be…",a:["A slow love song","A happy song you can't stop humming","A song with a lot left unsaid","A song still being written"]},
-  {s:'A little poetic',q:"What do you call the feeling when we chat for hours?",a:["Home","Magic","Peace","Trouble (the good kind)"]},
-  {s:'A little poetic',q:"We're only connected through a screen. What does it feel like?",a:["Like you're right here","Like waiting for something beautiful","Like a story I don't want to end","Like the screen is too small for us"]},
-  {s:'When we finally meet',q:"When we finally meet, what will you do first?",a:["Hug me","Get shy and look down","Just smile and say nothing","Say \"finally\""]},
-  {s:'When we finally meet',q:"When we meet, who'll be more nervous?",a:["Me","You","Both of us","Nobody, it'll feel like we've always known each other"]},
-  {s:'When we finally meet',q:"Where should our first meeting be?",a:["A quiet café","Bagatelle Mall","Tribeca Mall","Anywhere, as long as it's with you"]},
-  {s:'Tricky: guess my reaction',q:"If you left me on blue ticks for a whole day, I would…",a:["Act cool but check my phone 100 times","Send a dramatic \"okay.\"","Get worried and keep texting you","Pretend I didn't notice"]},
-  {s:'Tricky: guess my reaction',q:"If another guy kept replying to your WhatsApp status, I would…",a:["Laugh it off","Go quiet for a minute","Suddenly become extra charming","Ask \"who's he?\""]},
-  {s:'Tricky: guess my reaction',q:"What would actually make me angry with you?",a:["Ignoring my messages","Not telling me when you're sad","Saying \"nothing\" when it's clearly something","Nothing, I can never stay angry at you"]},
-  {s:'Tricky: guess my reaction',q:"If I texted \"we need to talk\", what would you think?",a:["You're in trouble","I'm about to say something sweet","I'm just teasing you","You'd panic first, think later"]},
-  {s:'From the heart',q:"Who thinks about the other more?",a:["Me, obviously","You, obviously","We're tied","Not telling"]},
-  {s:'From the heart',q:"Finish the sentence: \"With you, I feel…\"",a:["Safe","Happy","Butterflies","Like myself"]},
-  {s:'Just us 💕',q:"What part of our story do you love most?",a:["How it started on Snap","Moving to WhatsApp","The late-night chats","The part that hasn't happened yet"]},
-  {s:'Just us 💕',q:"How do you imagine us one year from now?",a:["Officially your girlfriend 🙈","Strangers again 🙄","Busy with someone else","Single and happy 💅"]},
-  {s:'Just us 💕',q:"What should I call you?",a:["Babe","Baby","Eyyyy","Dude"]},
-  {s:'Just us 💕',q:"What would make you fall for me even more?",a:["A surprise voice note","Remembering little things about you","Meeting you soon","You've already fallen enough 😌"]},
-  {s:'Just us 💕',q:"If you could be anywhere with me right now, it would be…",a:["In my arms","Under a blanket watching movies","Holding hands on a late-night drive","Lying under the stars, cuddled up together"]},
-  {s:'The special one',q:"How do you feel about me?",a:["I love you ❤️","I hate you 😤","We can be just friends 🤝","I like you (just a little)"],trick:true}
+  {q:"What's the cutest thing I've ever said to you?",a:["Calling you baby for the first time","A random compliment out of nowhere","A goodnight text that made you smile","Too many to pick one 🙈"]},
+  {q:"Rain, you, me and one small umbrella. What happens?",a:["We share it and walk extra slowly","You give it to me and get soaked 🥺","We throw it away and dance in the rain","We run and laugh the whole way"]},
+  {q:"That day I was \"mood off\" and said I was going… why was it really?",a:["You were tired","Because I wasn't calling you baby 🥺","You were bored","No idea, boys are confusing"]},
+  {q:"If I talked about another girl a lot, you'd…",a:["Get a little jealous 😤","Get VERY jealous","Pretend I don't care","Ask \"who's she?\" immediately"]},
+  {q:"If we could spend one whole day together, what would we do?",a:["Watch the sunset at the beach 🌅","A long drive playing our songs","Stay in and talk for hours","Get lost somewhere new together"]},
+  {q:"If I sent you \"I miss you\" right now, you'd reply…",a:["\"Miss you too\"","\"Why?\"","\"I miss you more, baby 🥺\"","\"Ok\" 😶"]},
+  {q:"If you called me \"bro\" by mistake, I would…",a:["Be offended for a whole day 😤","Call you \"sis\" back","Send a dramatic \"okay.\"","Laugh, then make you say baby 10 times"]},
+  {q:"If I fell asleep on a call with you, you'd…",a:["Stay on and listen 🥺","Whisper \"goodnight baby\" and hang up","Screenshot the call time","Wake me up because you're not done talking"]},
+  {q:"If I sent you a voice note saying \"goodnight baby\", you'd…",a:["Replay it 10 times","Save it forever","Send one back","Pretend it didn't affect me (it did)"]},
+  {q:"Why don't you call me baby as often as I call you?",a:["I'm shy 🙈","I'm saving it for special moments","I forget, but I want to","It feels too real to say"]},
+  {q:"If I wrote you a real handwritten letter, what would you do with it?",a:["Keep it under my pillow","Hide it in a secret box","Read it every night until it tears","Frame it 🖼️"]},
+  {q:"If I asked you to be my girlfriend officially, what would you say?",a:["Let me think about it 😏","Ask me properly first","Yes 💕","Finally!"]},
+  {q:"If you replied \"k\" to my long sweet message, I'd…",a:["Go quiet 😶","Send \"k.\" back","Ask what's wrong","Pretend it doesn't hurt (it does)"]},
+  {q:"Who's the last person you think about before you sleep?",a:["My bed","Whoever texted last","I fall asleep too fast to think","You, obviously 🙈"]},
+  {q:"What should our first photo together look like?",a:["A cute selfie with big smiles","You kissing my cheek 🙈","A candid one of us laughing","Our silhouettes at sunset"]},
+  {q:"From today, how often will you call me baby?",a:["Once a day","In every message 💕","Only when you're sad","When I feel like it"]},
+  {q:"What's your favourite thing about talking to me?",a:["How easy it feels, like we've known each other forever","How I make you laugh even on bad days","How I notice the little things about you","How time just disappears when we chat"]},
+  {q:"How much do you like me?",a:["Just a little","As a friend","More than I can say 🙈","Not at all"],
+    trick:{ok:2,yes:"I knew it 🙈💖",t:{
+      0:{do:'shrink',msg:"Just a LITTLE?? 🙄 Pick again!"},
+      1:{do:'flee',msg:"A friend?? 😤 Catch me if you can 😏",gone:"Friendzone cancelled 😌"},
+      3:{do:'shake',msg:"Not at all?? 😡 Wrong! Try again."}}}},
+  {q:"If you called me baby out of nowhere, without me reminding you, I would…",a:["Smile at my phone like an idiot","Screenshot it as proof 📸","Ask \"who are you and what did you do with her?\"","Fall for you even more"]},
+  {q:"If I gave you a hoodie of mine, you'd…",a:["Never give it back 😌","Sleep in it every night","Smell it when you miss me 🙈","Wear it and send me selfies"]},
+  {q:"What's stopping us from being official?",a:["Nothing, you just have to ask 🙈","We need to meet first","I'm scared of how much I like you","Nothing, it's already official in my heart"]},
+  {q:"If I held your hand while walking, you'd…",a:["Hold it tighter","Blush and look away","Never let go","Act cool but scream inside"]},
+  {q:"If I'm the only one saying \"baby\" in a chat again, what should happen?",a:["You remind me","You go mood off again","I'll call you baby before you even have to ask","We just ignore it"]},
+  {q:"If I said \"you're mine\", you'd say…",a:["\"Since when?\" 😏","\"Says who?\"","\"Always yours, baby 🙈\"","\"Okay 👍\""]},
+  {q:"Finish the sentence: \"Baby, I…\"",a:["Hate you 😤","Want to stay friends 🤝","Love you ❤️","Need to sleep 😴"],
+    trick:{ok:2,yes:"Correct answer 💖 I knew it.",t:{
+      0:{do:'shake',msg:"WRONG! 😡 I'm angry now… try again."},
+      1:{do:'flee',msg:"Friends?? 😤 After all those late-night chats? Catch me if you can 😏",gone:"Friendzone cancelled. That answer doesn't exist 😌"},
+      3:{do:'shrink',msg:"Not now 🙄 Pick again!"}}}}
 ];
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -252,7 +260,7 @@ function updateBar(){const n=ans.filter(v=>v!==null).length;$('fill').style.widt
 
 function render(dir){
   const x=Q[cur],card=$('card');
-  $('chip').textContent=x.s;$('num').textContent=(cur+1)+' of '+Q.length;
+  $('chip').textContent='Just for you 💌';$('num').textContent=(cur+1)+' of '+Q.length;
   card.classList.remove('in-next','in-prev');void card.offsetWidth;card.classList.add(dir<0?'in-prev':'in-next');
   $('qtext').textContent=x.q;
   $('hint').textContent=x.trick?'Choose carefully… there is only one right answer.':'';
@@ -260,10 +268,11 @@ function render(dir){
   x.a.forEach((t,j)=>{
     const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',ans[cur]===j?'true':'false');
     b.innerHTML='<span class="h">'+HEART+'</span>';const sp=document.createElement('span');sp.textContent=t;b.append(sp);
-    if(x.trick&&j===0)b.classList.add('love');
-    if(x.trick&&j===2){
-      b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(b)});
-      b.addEventListener('pointerdown',e=>{e.preventDefault();flee(b)});
+    const tr=x.trick&&x.trick.t[j];
+    if(x.trick&&j===x.trick.ok)b.classList.add('love');
+    if(tr&&tr.do==='flee'){
+      b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(b,tr)});
+      b.addEventListener('pointerdown',e=>{e.preventDefault();flee(b,tr)});
     }
     b.addEventListener('click',e=>pick(j,b,e));
     box.append(b);
@@ -273,11 +282,11 @@ function render(dir){
   $('next').textContent=cur===Q.length-1?'See my answers':'Next';
   updateBar();
 }
-function flee(b){
+function flee(b,tr){
   if(b.classList.contains('gone'))return;
   flees++;
-  if(flees>4){b.classList.add('gone');toast("Friendzone cancelled. That answer doesn't exist 😌");return}
-  if(flees===1)toast("Friends?? 😤 After all those late-night chats? Catch me if you can 😏");
+  if(flees>4){b.classList.add('gone');toast(tr.gone);return}
+  if(flees===1)toast(tr.msg);
   const box=$('opts').getBoundingClientRect(),r=b.getBoundingClientRect(),base=b.style.transform.match(/-?[\d.]+/g)||[0,0];
   const ox=r.left-box.left-(+base[0]||0),oy=r.top-box.top-(+base[1]||0);
   const tx=Math.random()*Math.max(0,box.width-r.width),ty=(Math.random()*Math.max(60,box.height-r.height));
@@ -286,10 +295,11 @@ function flee(b){
 let advT=0;
 function pick(j,b,e){
   const x=Q[cur];
-  if(x.trick&&j!==0){
-    if(j===1){toast("WRONG! 😡 I'm angry now… try again.");b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),650)}
-    else if(j===2)flee(b);
-    else{toast('Just a LITTLE?? 🙄 Your heart says otherwise. Pick again!');b.classList.add('shrink')}
+  if(x.trick&&j!==x.trick.ok){
+    const tr=x.trick.t[j];
+    if(tr.do==='shake'){toast(tr.msg);b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),650)}
+    else if(tr.do==='flee')flee(b,tr);
+    else{toast(tr.msg);b.classList.add('shrink')}
     return;
   }
   ans[cur]=j;save();
@@ -299,14 +309,14 @@ function pick(j,b,e){
   burst(cx,cy,x.trick?40:10);
   $('next').disabled=false;updateBar();
   clearTimeout(advT);
-  if(x.trick){toast('Correct answer 💖 I knew it.');advT=setTimeout(finish,1700)}
+  if(x.trick){toast(x.trick.yes);const at=cur;advT=setTimeout(()=>{if(cur!==at)return;if(at<Q.length-1){cur++;render(1)}else finish()},1700)}
   else{const at=cur;advT=setTimeout(()=>{if(cur===at&&at<Q.length-1){cur++;render(1)}},600)}
 }
 $('back').addEventListener('click',()=>{clearTimeout(advT);if(cur>0){cur--;render(-1)}});
 $('next').addEventListener('click',()=>{clearTimeout(advT);if(ans[cur]===null)return;if(cur<Q.length-1){cur++;render(1)}else finish()});
 
 // Answers travel as a locked code in the link: changing any character breaks the check.
-const SALT='r33tysha-l0ve-letter-v1';
+const SALT='r33tysha-l0ve-letter-v2';
 function fnv(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h}
 const chk=(nonce,data)=>(fnv(SALT+nonce+data)%1679616).toString(36).padStart(4,'0');
 const keyAt=(ks,i)=>(ks>>>((i%16)*2))&3;
